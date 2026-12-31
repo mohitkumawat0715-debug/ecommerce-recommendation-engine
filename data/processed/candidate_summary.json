@@ -1,0 +1,126 @@
+{
+  "engine_used": "faiss",
+  "engine_reason": "faiss-cpu imported successfully; using IndexFlatIP on L2-normalized TF-IDF vectors.",
+  "cooccurrence_rows": 14030,
+  "avg_neighbours_per_item": 46.77,
+  "tfidf_vocab_size": 2011,
+  "tfidf_matrix_shape": [
+    300,
+    2011
+  ],
+  "val_purchase_users": 144,
+  "val_purchase_pairs": 186,
+  "hits_at_50": 90,
+  "hits_at_100": 113,
+  "recall_at_50": 0.4839,
+  "recall_at_100": 0.6075,
+  "unique_recommended_items": 300,
+  "total_catalog_items": 300,
+  "coverage_pct": 100.0,
+  "example_similar_item_126": [
+    {
+      "item_id": "item_116",
+      "title": "Wipro Smart Air Fryer 4.2L Series 2",
+      "category": "Home",
+      "cooc_score": 0.5288,
+      "ann_score": 0.4853,
+      "source_score": 1.0141,
+      "reason": "similar_and_bought_together"
+    },
+    {
+      "item_id": "item_135",
+      "title": "IKEA Zen Memory Foam Pillow Series 4",
+      "category": "Home",
+      "cooc_score": 0.3788,
+      "ann_score": 0.4975,
+      "source_score": 0.8763,
+      "reason": "similar_and_bought_together"
+    },
+    {
+      "item_id": "item_118",
+      "title": "Pigeon Home Ceramic Coffee Mug Set Series 2",
+      "category": "Home",
+      "cooc_score": 0.7516,
+      "ann_score": 0.1239,
+      "source_score": 0.8755,
+      "reason": "similar_and_bought_together"
+    },
+    {
+      "item_id": "item_144",
+      "title": "Borosil Eco Memory Foam Pillow Series 5",
+      "category": "Home",
+      "cooc_score": 0.337,
+      "ann_score": 0.4975,
+      "source_score": 0.8346,
+      "reason": "similar_and_bought_together"
+    },
+    {
+      "item_id": "item_108",
+      "title": "Pigeon Home Memory Foam Pillow Series 1",
+      "category": "Home",
+      "cooc_score": 0.3009,
+      "ann_score": 0.4983,
+      "source_score": 0.7992,
+      "reason": "similar_and_bought_together"
+    }
+  ],
+  "example_candidates_user_231": [
+    {
+      "item_id": "item_147",
+      "title": "Solimo Compact Electric Kettle 1.5L Series 5",
+      "category": "Home",
+      "source_score": 104.9237,
+      "sources": [
+        "content_ann",
+        "cooccurrence",
+        "popularity"
+      ],
+      "reason": "similar_and_bought_together"
+    },
+    {
+      "item_id": "item_116",
+      "title": "Wipro Smart Air Fryer 4.2L Series 2",
+      "category": "Home",
+      "source_score": 95.5968,
+      "sources": [
+        "content_ann",
+        "cooccurrence"
+      ],
+      "reason": "similar_and_bought_together"
+    },
+    {
+      "item_id": "item_135",
+      "title": "IKEA Zen Memory Foam Pillow Series 4",
+      "category": "Home",
+      "source_score": 85.2618,
+      "sources": [
+        "content_ann",
+        "cooccurrence"
+      ],
+      "reason": "similar_and_bought_together"
+    },
+    {
+      "item_id": "item_139",
+      "title": "Cello Eco Non-Stick Fry Pan Series 4",
+      "category": "Home",
+      "source_score": 84.8543,
+      "sources": [
+        "content_ann",
+        "cooccurrence",
+        "popularity"
+      ],
+      "reason": "similar_and_bought_together"
+    },
+    {
+      "item_id": "item_144",
+      "title": "Borosil Eco Memory Foam Pillow Series 5",
+      "category": "Home",
+      "source_score": 83.2264,
+      "sources": [
+        "content_ann",
+        "cooccurrence"
+      ],
+      "reason": "similar_and_bought_together"
+    }
+  ]
+}

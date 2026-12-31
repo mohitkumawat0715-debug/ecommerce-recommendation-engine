@@ -1,0 +1,33 @@
+{
+  "protocol": "Held-out 46 validation users (zero test.parquet access); V5 top-50 -> MMR top-20.",
+  "results": [
+    {
+      "mmr_lambda": 1.0,
+      "ndcg_at_10": 0.1525,
+      "avg_unique_categories_top10": 2.5,
+      "avg_unique_categories_top20": 3.7,
+      "evaluated_users": 46
+    },
+    {
+      "mmr_lambda": 0.9,
+      "ndcg_at_10": 0.1551,
+      "avg_unique_categories_top10": 2.61,
+      "avg_unique_categories_top20": 3.96,
+      "evaluated_users": 46
+    },
+    {
+      "mmr_lambda": 0.7,
+      "ndcg_at_10": 0.1659,
+      "avg_unique_categories_top10": 3.17,
+      "avg_unique_categories_top20": 4.41,
+      "evaluated_users": 46
+    },
+    {
+      "mmr_lambda": 0.5,
+      "ndcg_at_10": 0.1601,
+      "avg_unique_categories_top10": 3.89,
+      "avg_unique_categories_top20": 5.04,
+      "evaluated_users": 46
+    }
+  ]
+}

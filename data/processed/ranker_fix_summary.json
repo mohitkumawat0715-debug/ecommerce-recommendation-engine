@@ -1,0 +1,83 @@
+{
+  "protocol": "Full-catalog held-out user validation (46 users from rank_train, seed=42; top-200 candidates -> top-20). Zero test.parquet usage.",
+  "best_iterations": {
+    "V0_V1": 45,
+    "V2": 43,
+    "V3_V4_V5": 97
+  },
+  "validation_table": {
+    "Popularity_baseline": {
+      "evaluated_users": 46,
+      "ndcg_at_10": 0.0993,
+      "recall_at_10": 0.1649,
+      "hit_rate_at_10": 0.2391
+    },
+    "Candidate_score_baseline": {
+      "evaluated_users": 46,
+      "ndcg_at_10": 0.1079,
+      "recall_at_10": 0.154,
+      "hit_rate_at_10": 0.1957
+    },
+    "V0_current_div_on": {
+      "evaluated_users": 46,
+      "ndcg_at_10": 0.0656,
+      "recall_at_10": 0.0906,
+      "hit_rate_at_10": 0.1304
+    },
+    "V1_current_div_off": {
+      "evaluated_users": 46,
+      "ndcg_at_10": 0.0708,
+      "recall_at_10": 0.1014,
+      "hit_rate_at_10": 0.1522
+    },
+    "V2_no_brand_cats": {
+      "evaluated_users": 46,
+      "ndcg_at_10": 0.106,
+      "recall_at_10": 0.1721,
+      "hit_rate_at_10": 0.2391
+    },
+    "V3_no_brand_strong_reg": {
+      "evaluated_users": 46,
+      "ndcg_at_10": 0.1094,
+      "recall_at_10": 0.1884,
+      "hit_rate_at_10": 0.2391
+    },
+    "V4_blend_lgb_cand_60_40": {
+      "evaluated_users": 46,
+      "ndcg_at_10": 0.1255,
+      "recall_at_10": 0.2156,
+      "hit_rate_at_10": 0.2826
+    },
+    "V5_blend_lgb_cand_pop_50_30_20": {
+      "evaluated_users": 46,
+      "ndcg_at_10": 0.13,
+      "recall_at_10": 0.183,
+      "hit_rate_at_10": 0.2609
+    }
+  },
+  "selected_variant": "V5_blend_lgb_cand_pop_50_30_20",
+  "selected_config": {
+    "feature_count": 38,
+    "categorical_features": [
+      "category",
+      "price_bucket",
+      "u_top_category"
+    ],
+    "best_iteration": 97,
+    "use_diversity_caps": false,
+    "blend_weights": {
+      "lgb": 0.5,
+      "candidate": 0.3,
+      "popularity": 0.2
+    },
+    "lgb_params": {
+      "num_leaves": 15,
+      "min_data_in_leaf": 40,
+      "lambda_l2": 5.0,
+      "feature_fraction": 0.8
+    }
+  },
+  "beats_popularity_on_val": true,
+  "beats_candidate_on_val": true,
+  "selection_reason": "Highest held-out full-catalog validation NDCG@10 (0.1300) among V0-V5 (vs Popularity 0.0993, Candidate 0.1079)."
+}

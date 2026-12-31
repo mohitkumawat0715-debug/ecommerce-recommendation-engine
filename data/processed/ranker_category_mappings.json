@@ -1,0 +1,24 @@
+{
+  "category": {
+    "Beauty": 0,
+    "Books": 1,
+    "Electronics": 2,
+    "Fashion": 3,
+    "Home": 4,
+    "Sports": 5
+  },
+  "price_bucket": {
+    "budget": 0,
+    "luxury": 1,
+    "mid": 2,
+    "premium": 3
+  },
+  "u_top_category": {
+    "Beauty": 0,
+    "Books": 1,
+    "Electronics": 2,
+    "Fashion": 3,
+    "Home": 4,
+    "Sports": 5
+  }
+}

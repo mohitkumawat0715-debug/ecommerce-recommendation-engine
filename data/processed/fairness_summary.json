@@ -1,0 +1,96 @@
+{
+  "users_audited": 500,
+  "total_impressions_top20": 10000,
+  "catalog_size": 300,
+  "category_audit": [
+    {
+      "category": "Beauty",
+      "exposure_share_pct": 18.92,
+      "catalog_share_pct": 16.67,
+      "purchase_share_pct": 18.68,
+      "gap_vs_purchase_pp": 0.24
+    },
+    {
+      "category": "Books",
+      "exposure_share_pct": 14.74,
+      "catalog_share_pct": 16.67,
+      "purchase_share_pct": 15.05,
+      "gap_vs_purchase_pp": -0.31
+    },
+    {
+      "category": "Electronics",
+      "exposure_share_pct": 19.56,
+      "catalog_share_pct": 16.67,
+      "purchase_share_pct": 16.36,
+      "gap_vs_purchase_pp": 3.2
+    },
+    {
+      "category": "Fashion",
+      "exposure_share_pct": 12.8,
+      "catalog_share_pct": 16.67,
+      "purchase_share_pct": 16.43,
+      "gap_vs_purchase_pp": -3.63
+    },
+    {
+      "category": "Home",
+      "exposure_share_pct": 19.28,
+      "catalog_share_pct": 16.67,
+      "purchase_share_pct": 19.36,
+      "gap_vs_purchase_pp": -0.08
+    },
+    {
+      "category": "Sports",
+      "exposure_share_pct": 14.7,
+      "catalog_share_pct": 16.67,
+      "purchase_share_pct": 14.12,
+      "gap_vs_purchase_pp": 0.58
+    }
+  ],
+  "most_over_exposed_category": {
+    "category": "Electronics",
+    "exposure_share_pct": 19.56,
+    "catalog_share_pct": 16.67,
+    "purchase_share_pct": 16.36,
+    "gap_vs_purchase_pp": 3.2
+  },
+  "most_under_exposed_category": {
+    "category": "Fashion",
+    "exposure_share_pct": 12.8,
+    "catalog_share_pct": 16.67,
+    "purchase_share_pct": 16.43,
+    "gap_vs_purchase_pp": -3.63
+  },
+  "top5_brands": [
+    {
+      "brand": "HP",
+      "impressions": 381,
+      "share_pct": 3.81
+    },
+    {
+      "brand": "Minimalist",
+      "impressions": 371,
+      "share_pct": 3.71
+    },
+    {
+      "brand": "Solimo",
+      "impressions": 337,
+      "share_pct": 3.37
+    },
+    {
+      "brand": "L'Oreal",
+      "impressions": 308,
+      "share_pct": 3.08
+    },
+    {
+      "brand": "OnePlus",
+      "impressions": 304,
+      "share_pct": 3.04
+    }
+  ],
+  "top5_brand_share_pct": 17.01,
+  "rest_brand_share_pct": 82.99,
+  "long_tail_share_pct": 51.96,
+  "item_exposure_gini": 0.6488,
+  "never_recommended_items": 77,
+  "never_recommended_pct": 25.67
+}

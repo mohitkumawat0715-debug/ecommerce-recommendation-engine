@@ -1,0 +1,100 @@
+{
+  "lightgbm_version": "4.7.0",
+  "train_users": 182,
+  "val_users": 46,
+  "train_rows": 1310,
+  "val_rows": 345,
+  "total_rows_final_model": 1655,
+  "feature_count": 40,
+  "best_iteration": 45,
+  "validation_metrics": {
+    "popularity_only": {
+      "ndcg_at_5": 0.5872,
+      "ndcg_at_10": 0.6386,
+      "precision_at_5": 0.2217,
+      "precision_at_10": 0.1391,
+      "map": 0.5188,
+      "evaluated_users": 46
+    },
+    "candidate_score_only": {
+      "ndcg_at_5": 0.6064,
+      "ndcg_at_10": 0.644,
+      "precision_at_5": 0.2435,
+      "precision_at_10": 0.1435,
+      "map": 0.5445,
+      "evaluated_users": 46
+    },
+    "lightgbm_lambdamart": {
+      "ndcg_at_5": 0.6791,
+      "ndcg_at_10": 0.7158,
+      "precision_at_5": 0.2391,
+      "precision_at_10": 0.1457,
+      "map": 0.6154,
+      "evaluated_users": 46
+    }
+  },
+  "beats_both_baselines_ndcg5": true,
+  "beats_both_baselines_ndcg10": true,
+  "top_15_features_by_gain": [
+    {
+      "feature": "cand_cooc_score",
+      "gain": 1018.6274
+    },
+    {
+      "feature": "brand",
+      "gain": 914.3392
+    },
+    {
+      "feature": "cand_ann_score",
+      "gain": 344.9811
+    },
+    {
+      "feature": "i_conversion_rate",
+      "gain": 329.859
+    },
+    {
+      "feature": "in_candidates_top100",
+      "gain": 290.4493
+    },
+    {
+      "feature": "i_recency_days",
+      "gain": 281.0363
+    },
+    {
+      "feature": "price_gap_to_aov",
+      "gain": 259.2291
+    },
+    {
+      "feature": "i_cart_rate",
+      "gain": 252.9084
+    },
+    {
+      "feature": "u_avg_price_viewed",
+      "gain": 244.2908
+    },
+    {
+      "feature": "u_purchase_rate",
+      "gain": 226.0414
+    },
+    {
+      "feature": "u_cart_rate",
+      "gain": 195.2445
+    },
+    {
+      "feature": "u_recency_days",
+      "gain": 189.9536
+    },
+    {
+      "feature": "cand_popularity_score",
+      "gain": 189.6356
+    },
+    {
+      "feature": "i_carts",
+      "gain": 182.7202
+    },
+    {
+      "feature": "price_ratio_to_aov",
+      "gain": 175.3481
+    }
+  ]
+}

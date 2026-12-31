@@ -1,0 +1,105 @@
+{
+  "source_data": "data\\processed\\train.parquet",
+  "train_only_confirmed": true,
+  "reference_ts": "2025-11-24 17:39:32",
+  "implicit_weights": {
+    "view": 1,
+    "cart": 3,
+    "purchase": 5
+  },
+  "row_counts": {
+    "fs_users": 500,
+    "fs_items": 300,
+    "fs_user_item": 7222
+  },
+  "users_zero_purchases": 67,
+  "items_zero_train_events": 0,
+  "numeric_health": {
+    "fs_users": {
+      "nan_count": 0,
+      "inf_count": 0
+    },
+    "fs_items": {
+      "nan_count": 0,
+      "inf_count": 0
+    },
+    "fs_user_item": {
+      "nan_count": 0,
+      "inf_count": 0
+    }
+  },
+  "top_5_users": [
+    {
+      "user_id": "user_231",
+      "u_score": 305.0,
+      "u_top_category": "Home",
+      "u_purchases": 19,
+      "u_aov": 6697.95
+    },
+    {
+      "user_id": "user_143",
+      "u_score": 271.0,
+      "u_top_category": "Electronics",
+      "u_purchases": 12,
+      "u_aov": 15903.17
+    },
+    {
+      "user_id": "user_017",
+      "u_score": 239.0,
+      "u_top_category": "Fashion",
+      "u_purchases": 13,
+      "u_aov": 5264.38
+    },
+    {
+      "user_id": "user_430",
+      "u_score": 237.0,
+      "u_top_category": "Fashion",
+      "u_purchases": 14,
+      "u_aov": 2436.86
+    },
+    {
+      "user_id": "user_327",
+      "u_score": 228.0,
+      "u_top_category": "Beauty",
+      "u_purchases": 14,
+      "u_aov": 1016.86
+    }
+  ],
+  "top_5_items": [
+    {
+      "item_id": "item_126",
+      "title": "Wipro Smart Memory Foam Pillow Series 3",
+      "category": "Home",
+      "i_score": 901.0,
+      "i_purchases": 51
+    },
+    {
+      "item_id": "item_176",
+      "title": "L'Oreal Pure Aloe Vera Soothing Gel Series 3",
+      "category": "Beauty",
+      "i_score": 769.0,
+      "i_purchases": 45
+    },
+    {
+      "item_id": "item_060",
+      "title": "Fossil Modern Polo T-Shirt Series 1",
+      "category": "Fashion",
+      "i_score": 672.0,
+      "i_purchases": 41
+    },
+    {
+      "item_id": "item_050",
+      "title": "Canon Edge Power Bank 20000mAh Series 5",
+      "category": "Electronics",
+      "i_score": 671.0,
+      "i_purchases": 38
+    },
+    {
+      "item_id": "item_228",
+      "title": "Vector X Lite Running Waist Pouch Series 3",
+      "category": "Sports",
+      "i_score": 658.0,
+      "i_purchases": 32
+    }
+  ]
+}

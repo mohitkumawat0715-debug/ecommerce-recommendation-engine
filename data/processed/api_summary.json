@@ -1,0 +1,111 @@
+{
+  "endpoints": [
+    "GET /health",
+    "GET /recommend",
+    "GET /similar/{item_id}",
+    "GET /cross-sell",
+    "GET /users/{user_id}/profile",
+    "GET /items"
+  ],
+  "health": {
+    "status": "ok",
+    "model_loaded": true,
+    "items_count": 300,
+    "users_count": 500,
+    "ann_engine": "faiss"
+  },
+  "latency_ms": {
+    "requests": 50,
+    "avg_ms": 87.73,
+    "p50_ms": 82.27,
+    "p95_ms": 127.58,
+    "max_ms": 189.98,
+    "target_p95_ms": 200,
+    "meets_target": true
+  },
+  "explore_0_deterministic": true,
+  "explore_0_1_exploration_items_in_top20": 2,
+  "cold_user_example": {
+    "user_id": "user_cold_9999",
+    "cold_start": true,
+    "k": 10,
+    "first_reason": "popular_cold_start"
+  },
+  "example_user_231_top5": [
+    {
+      "item_id": "item_251",
+      "title": "Penguin Illustrated Atomic Habits Guide Series 1",
+      "category": "Books",
+      "brand": "Penguin",
+      "price": 769.0,
+      "score": 1.013,
+      "reason": "similar_and_bought_together",
+      "sources": [
+        "content_ann",
+        "cooccurrence",
+        "popularity"
+      ],
+      "rank": 1
+    },
+    {
+      "item_id": "item_188",
+      "title": "Biotique Silk Vitamin C Face Serum Series 4",
+      "category": "Beauty",
+      "brand": "Biotique",
+      "price": 509.0,
+      "score": 0.9817,
+      "reason": "similar_and_bought_together",
+      "sources": [
+        "content_ann",
+        "cooccurrence",
+        "popularity"
+      ],
+      "rank": 2
+    },
+    {
+      "item_id": "item_050",
+      "title": "Canon Edge Power Bank 20000mAh Series 5",
+      "category": "Electronics",
+      "brand": "Canon",
+      "price": 13879.0,
+      "score": 0.7984,
+      "reason": "similar_and_bought_together",
+      "sources": [
+        "content_ann",
+        "cooccurrence",
+        "popularity"
+      ],
+      "rank": 3
+    },
+    {
+      "item_id": "item_116",
+      "title": "Wipro Smart Air Fryer 4.2L Series 2",
+      "category": "Home",
+      "brand": "Wipro",
+      "price": 7099.0,
+      "score": 0.7937,
+      "reason": "similar_and_bought_together",
+      "sources": [
+        "content_ann",
+        "cooccurrence",
+        "popularity"
+      ],
+      "rank": 4
+    },
+    {
+      "item_id": "item_047",
+      "title": "HP Prime Wireless Earbuds Series 5",
+      "category": "Electronics",
+      "brand": "HP",
+      "price": 29399.0,
+      "score": 0.7642,
+      "reason": "similar_and_bought_together",
+      "sources": [
+        "content_ann",
+        "cooccurrence",
+        "popularity"
+      ],
+      "rank": 5
+    }
+  ]
+}

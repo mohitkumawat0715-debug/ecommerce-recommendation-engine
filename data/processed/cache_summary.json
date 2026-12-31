@@ -1,0 +1,14 @@
+{
+  "users_cached": 500,
+  "total_rows": 10000,
+  "total_build_time_s": 48.4,
+  "avg_build_time_per_user_ms": 96.79,
+  "benchmark_100_users": {
+    "cache_lookup_total_ms": 0.038,
+    "cache_lookup_avg_ms": 0.0004,
+    "live_compute_total_ms": 7987.58,
+    "live_compute_avg_ms": 79.88,
+    "speedup_factor": 212435.4
+  },
+  "cache_path": "data\\processed\\recommendation_cache.parquet"
+}

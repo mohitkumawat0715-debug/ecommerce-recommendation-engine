@@ -1,0 +1,161 @@
+# =============================================================================
+# E-Commerce Product Recommendation Engine — Central Configuration
+# All tunable knobs, paths, filters, and API settings live here.
+# Do NOT hardcode these values inside Python modules.
+# =============================================================================
+
+# --- Serving & Retrieval Budgets ---
+top_k: 20                    # Final number of recommendations returned by the API
+candidate_k: 200             # Total candidate pool size passed to the ML ranker
+candidate_sources:
+  similar_items_k: 100       # Candidates retrieved from content-based FAISS/ANN index
+  user_to_item_k: 100        # Candidates retrieved from collaborative source
+
+# --- Step 4: Candidate Generation Parameters ---
+candidates:
+  cooccurrence:
+    min_co_count: 2          # Minimum shared users to retain a co-occurrence pair
+    top_n: 50                # Top neighbours stored per item
+  content_ann:
+    max_features: 5000       # TF-IDF vocabulary cap (appropriate for 300-item catalog)
+    ngram_min: 1
+    ngram_max: 2
+    min_df: 1
+    top_n: 50                # Default top-k similar items from ANN
+  popularity:
+    default_k: 50
+    base_score_weight: 0.05  # Small base score for popularity fallback candidates in user merge
+  generator:
+    similar_items_k: 50      # Default k for PDP similar_items()
+    user_seed_top_n: 10      # Number of top train items per user used as seeds
+    user_candidates_k: 200   # Default k for candidates_for_user()
+  evaluation:
+    recall_k_list: [50, 100]
+
+# --- Step 5: Ranking Training Dataset Parameters ---
+ranking_dataset:
+  random_seed: 42
+  negatives_per_positive: 4
+  negative_mix:
+    candidate: 2             # Hard negatives from user's top-100 candidates
+    same_category: 1         # Same category as positive item, unseen in train
+    popular: 1               # Global top-50 popular, unseen in train
+  candidate_top_k: 100
+  popular_pool_k: 50
+
+# --- Step 6 / 9.1: LightGBM LambdaMART Ranker Parameters (Selected V5 via Val) ---
+ranking_model:
+  objective: "lambdarank"
+  metric: "ndcg"
+  ndcg_eval_at: [5, 10]
+  learning_rate: 0.05
+  num_leaves: 15
+  min_data_in_leaf: 40
+  feature_fraction: 0.8
+  bagging_fraction: 0.9
+  bagging_freq: 1
+  lambda_l2: 5.0
+  seed: 42
+  num_boost_round: 500
+  early_stopping_rounds: 50
+  val_user_fraction: 0.20
+  relevance_grades:
+    negative: 0
+    cart: 1
+    purchase: 2
+  categorical_features:
+    - "category"
+    - "price_bucket"
+    - "u_top_category"
+
+# --- Step 9.1: Online Score Blending (Selected V5 on Held-Out Validation) ---
+scoring:
+  selected_variant: "V5_blend_lgb_cand_pop_50_30_20"
+  blend_weights:
+    lgb: 0.5
+    candidate: 0.3
+    popularity: 0.2
+
+# --- Exploration Controls ---
+exploration:
+  strategy: "epsilon_greedy" # Options: "epsilon_greedy", "thompson_sampling"
+  exploration_epsilon: 0.10  # Fraction of slots reserved for exploration (10%)
+  protect_top_n: 3           # Never overwrite the top-N highest-confidence slots
+
+# --- Diversity & Post-Processing ---
+diversity:
+  enabled: false             # Disabled per V5 validation selection (caps still supported when enabled)
+  diversity_lambda: 0.70     # MMR trade-off: 1.0 = pure relevance, 0.0 = pure diversity
+  max_items_per_category: 8  # Cap for k=20 (scaled proportionally with k)
+  max_items_per_brand: 4     # Cap for k=20 (scaled proportionally with k)
+  reference_k: 20            # Reference k for scaling diversity caps
+
+# --- Default Business Filters ---
+filters:
+  exclude_already_purchased: true
+  allowed_categories: []     # Empty list means all categories are allowed
+  blocked_categories: []     # Categories to globally exclude from recommendations
+  min_price: 0.0
+  max_price: null            # null means no upper price cap by default
+
+# --- Cold-Start Thresholds ---
+cold_start:
+  min_user_interactions: 3   # Below this count, blend/fallback to popular + session items
+  popularity_decay_days: 14  # Time-decay half-life for trending/popular fallback
+
+# --- Chronological Train / Validation / Test Split ---
+split:
+  train_ratio: 0.80
+  val_ratio: 0.10
+  test_ratio: 0.10
+
+# --- Implicit Feedback Weights (Step 3+) ---
+implicit_weights:
+  view: 1
+  cart: 3
+  purchase: 5
+
+# --- Feature Engineering Thresholds (INR & Recency) ---
+feature_store:
+  price_buckets:
+    budget_max: 1000         # < 1000 -> budget
+    mid_max: 5000            # 1000 to < 5000 -> mid
+    premium_max: 20000       # 5000 to <= 20000 -> premium; > 20000 -> luxury
+  missing_recency_days: 999.0
+
+# --- Data & Model Artifact Paths ---
+paths:
+  raw_events: "data/raw/events.csv"
+  raw_items: "data/raw/items.csv"
+  processed_train: "data/processed/train.parquet"
+  processed_val: "data/processed/val.parquet"
+  processed_test: "data/processed/test.parquet"
+  processed_items: "data/processed/items.parquet"
+  split_summary: "data/processed/split_summary.json"
+  fs_users: "data/processed/fs_users.parquet"
+  fs_items: "data/processed/fs_items.parquet"
+  fs_user_item: "data/processed/fs_user_item.parquet"
+  feature_summary: "data/processed/feature_summary.json"
+  cooccurrence: "data/processed/cooccurrence.parquet"
+  tfidf_matrix: "data/processed/tfidf_matrix.npz"
+  tfidf_vectorizer: "data/processed/tfidf_vectorizer.joblib"
+  item_index: "data/processed/item_index.json"
+  candidate_summary: "data/processed/candidate_summary.json"
+  rank_train: "data/processed/rank_train.parquet"
+  rank_dataset_summary: "data/processed/rank_dataset_summary.json"
+  lgb_ranker: "data/processed/lgb_ranker.txt"
+  ranker_feature_list: "data/processed/ranker_feature_list.json"
+  ranker_category_mappings: "data/processed/ranker_category_mappings.json"
+  ranker_summary: "data/processed/ranker_summary.json"
+  api_summary: "data/processed/api_summary.json"
+  sqlite_db: "data/processed/recommender.db"
+  models_dir: "models"
+  content_faiss_index: "models/faiss_content.index"
+  collab_faiss_index: "models/faiss_collab.index"
+  ranker_model: "models/lightgbm_ranker.txt"
+
+# --- FastAPI Serving Configuration ---
+api:
+  host: "0.0.0.0"
+  port: 8000
+  latency_target_ms: 200

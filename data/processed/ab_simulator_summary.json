@@ -1,0 +1,49 @@
+{
+  "disclaimer": "SIMULATION ONLY \u2014 synthetic Dirichlet user affinities, NOT real user data and NOT a real production A/B test.",
+  "config": {
+    "num_users": 200,
+    "num_rounds": 500,
+    "num_seeds": 10,
+    "num_categories": 6,
+    "ctr_range": [
+      0.02,
+      0.25
+    ],
+    "dirichlet_alpha": 0.5
+  },
+  "results": [
+    {
+      "epsilon": 0.0,
+      "final_ctr_mean": 0.1073,
+      "final_ctr_std": 0.00484,
+      "total_clicks_mean": 10730.4,
+      "category_coverage_pct": 28.99
+    },
+    {
+      "epsilon": 0.05,
+      "final_ctr_mean": 0.16439,
+      "final_ctr_std": 0.0064,
+      "total_clicks_mean": 16439.1,
+      "category_coverage_pct": 98.96
+    },
+    {
+      "epsilon": 0.1,
+      "final_ctr_mean": 0.18463,
+      "final_ctr_std": 0.0036,
+      "total_clicks_mean": 18463.4,
+      "category_coverage_pct": 99.99
+    },
+    {
+      "epsilon": 0.2,
+      "final_ctr_mean": 0.19118,
+      "final_ctr_std": 0.00235,
+      "total_clicks_mean": 19117.9,
+      "category_coverage_pct": 100.0
+    }
+  ],
+  "winner_epsilon": 0.2,
+  "winner_vs_runner_up_ctr_diff": 0.00655,
+  "winner_vs_greedy_ctr_diff": 0.08388,
+  "winner_vs_greedy_clicks_diff": 8387.5,
+  "chart_path": "docs\\images\\ab_simulator.png"
+}
